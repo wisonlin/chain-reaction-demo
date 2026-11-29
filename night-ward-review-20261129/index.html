@@ -22,13 +22,25 @@
     th { font-size: .92rem; color: #afc7c8; }
     a { color: #a2e8d7; text-underline-offset: .19em; }
     a:focus-visible { outline: 2px solid #ffe7b1; outline-offset: 3px; }
+    .captures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.35rem, 1.6vw, .8rem); margin: 1rem 0; }
+    figure { margin: 0; }
+    figure img { display: block; width: 100%; height: auto; border-radius: .4rem; }
+    figcaption { margin-top: .3rem; font-size: .85rem; text-align: center; }
   </style>
 </head>
 <body>
   <main>
-    <time datetime="2026-11-29">2026 年 11 月 29 日</time>
+    <time datetime="2026-11-29T21:06:00+08:00">2026 年 11 月 29 日 21 时 06 分 · 北京时间</time>
     <h1>《夜守》体验复核与下一版计划</h1>
-    <p>七条航路已经能从第一关打到结局。接下来先修玩家第一次使用式神、第一次通关和重开角色页时遇到的问题，再准备包含声音修复的正式候选版。</p>
+    <p><strong>现在可以试玩 9.5.2（67）。</strong>Apple 已确认它在原内部 TestFlight 组。第一关外圈提示会配合敌弹出现，原地或贴边误点也能保住式神唯一的有效移阵。<a href="https://wisonlin.github.io/chain-reaction-demo/night-ward-9-5-2/">看单指操作和带声录屏</a></p>
+    <h2>9.5.3（68）候选版实测</h2>
+    <p>璃翎在固定输入的完整回放中击破三张符卡。结算页列出雨铃印、新战员烬铃和两套衣装，点「下一航路」后已进入月影港。装备第十位角色曜光，再打开角色页，可以看到她的选中卡片和式神打法。</p>
+    <div class="captures" aria-label="构建 68 的 iPhone 模拟器原生截图">
+      <figure><a href="first-clear-68.webp"><img src="first-clear-68.webp" alt="雨铃街区首通结算列出新增奖励和下一航路按钮" width="780" height="1695"></a><figcaption>首通奖励</figcaption></figure>
+      <figure><a href="moon-harbor-68.webp"><img src="moon-harbor-68.webp" alt="从结算页进入月影港后，璃翎在水面上开始出击" width="780" height="1695"></a><figcaption>下一关 · 月影港</figcaption></figure>
+      <figure><a href="sol-68.webp"><img src="sol-68.webp" alt="曜光的角色选择卡片完整出现在列表右端" width="780" height="1695"></a><figcaption>出战角色 · 曜光</figcaption></figure>
+    </div>
+    <p>已核对 iPhone 与 iPad 各 8 项原生界面测试、十名角色乘七关的 70 组规则回放，以及三十套服装的 150 张原生视图。音频恢复测试通过。此时 Apple 最新的内测构建为 67，商店草稿为 9.5.0（65）。构建 68 的商店素材、完整发版检查与上传仍在推进。</p>
 
     <h2>目前完成到哪里</h2>
     <table>
@@ -38,19 +50,19 @@
         <tr><td>2　营地与成长</td><td>9.1.0（60）交付营地、角色和航路入口、本地存档及前三关。</td></tr>
         <tr><td>3　完整战役</td><td>9.2.0（61）交付十位角色、七条航路和结局。</td></tr>
         <tr><td>4　换装与试炼</td><td>9.3.0（62）交付三十套裙装、两项永久单人试炼和本机成绩。</td></tr>
-        <tr><td>5　操作与声音</td><td>9.4.0（63）交付双语设置、引导和 iPad 适配。音频恢复修复已进入 9.5.1（66）内测。真机扬声器、GPU 与持续发热仍缺实测记录。</td></tr>
+        <tr><td>5　操作与声音</td><td>9.4.0（63）交付双语设置、引导和 iPad 适配。9.5.1（66）修复音频恢复，9.5.2（67）修复危险提示与式神移阵。真机扬声器、GPU 与持续发热仍待实测。</td></tr>
         <tr><td>6　上架准备</td><td>9.5.0（64）留有 70 组角色与航路规则回放、30 套服装的 150 张原生视图。商店草稿仍关联 9.5.0（65）。</td></tr>
         <tr><td>7　公开发行</td><td>等待新版候选、发行资料和单独的送审授权。</td></tr>
       </tbody>
     </table>
 
-    <h2>执行顺序与验收方法</h2>
+    <h2>9.5.1 复核时发现的问题与验收方法</h2>
     <h3>1. 让首战提示跟上敌弹，保住有效移阵</h3>
     <p>首关在第 9 至 14 秒讲解危险外圈。用璃翎留在起点测试，敌弹到约第 19 秒才首次接近。提示应配合能看见的弹道。另一个可复现的问题是，召唤式神后在原地再点「移阵」会用掉唯一的移动机会。</p>
     <p>用单指从开局录到实际移阵。原地和贴边误触后仍能移阵一次，真正移动后再点不会触发第二次。核对三次部署、初次清弹与拖动响应。</p>
     <h3>2. 通关后接着玩，回到角色页能找到自己</h3>
     <p>前六关首通会解锁下一关，结算的主按钮却是重打。把新航路和这局刚得到的圣物、角色或服装放在结算页，让玩家能一键接着飞。分别验收首次通关、失败重试、重复通关、试炼和终关结局。</p>
-    <p>装备后排角色再进角色页，立绘是对的，选择栏却停在最前面。重新进入时要看得到当前出战角色，并能读懂她的打法。用中文和英文在 iPhone 与 iPad 核对。<a href="https://wisonlin.github.io/chain-reaction-demo/night-ward-9-5-0/store/iphone/zh-Hans/03-fighters.jpg">现版角色页</a></p>
+    <p>装备后排角色再进角色页，立绘是对的，选择栏却停在最前面。重新进入时要看得到当前出战角色，并能读懂她的打法。用中文和英文在 iPhone 与 iPad 核对。<a href="https://wisonlin.github.io/chain-reaction-demo/night-ward-9-5-0/store/iphone/zh-Hans/03-fighters.jpg">修复前的角色页</a></p>
     <h3>3. 让内测修复进入正式候选版</h3>
     <p>先交付可玩的原组内部 TestFlight，再用同一份代码和资源完成全回归、逐套美术验收和开声性能对照。更新商店草稿，确认 Apple 实际关联的构建包含声音与上述交互修复。核对截图、预览、隐私标签和剩余发行资料，公开送审前取得单独授权。</p>
     <p><a href="https://wisonlin.github.io/chain-reaction-demo/night-ward-9-5-0/">查看当前战斗与结局</a>　<a href="https://wisonlin.github.io/chain-reaction-demo/night-ward-9-5-1/">试听内测版原声</a></p>
