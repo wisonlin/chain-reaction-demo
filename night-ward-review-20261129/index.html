@@ -23,6 +23,7 @@
     a { color: #a2e8d7; text-underline-offset: .19em; }
     a:focus-visible { outline: 2px solid #ffe7b1; outline-offset: 3px; }
     .captures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.35rem, 1.6vw, .8rem); margin: 1rem 0; }
+    .camp { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); align-items: start; }
     figure { margin: 0; }
     figure img { display: block; width: 100%; height: auto; border-radius: .4rem; }
     figcaption { margin-top: .3rem; font-size: .85rem; text-align: center; }
@@ -30,9 +31,9 @@
 </head>
 <body>
   <main>
-    <time datetime="2026-11-29T21:28:00+08:00">2026 年 11 月 29 日 21 时 28 分 · 北京时间</time>
+    <time datetime="2026-11-29T21:40:00+08:00">2026 年 11 月 29 日 21 时 40 分 · 北京时间</time>
     <h1>《夜守》体验复核与下一版计划</h1>
-    <p><strong>9.5.3（68）已在原内部 TestFlight 组开放更新。</strong>这版可以试玩首通奖励、一键进入下一关和修好的选人栏。首关外圈会配合敌弹出现，原地或贴边误点也能保住式神唯一的有效移阵。<a href="https://wisonlin.github.io/chain-reaction-demo/night-ward-9-5-2/">看首关单指操作和带声录屏</a></p>
+    <p><strong>9.5.4（69）已在原内部 TestFlight 组开放更新。</strong>新装或更新后，营地的英文标题完整可见。首战会在敌弹接近时提示外圈，式神原地误触仍能保住移阵机会，首通后可以查看新奖励并直接进入下一关。<a href="https://wisonlin.github.io/chain-reaction-demo/night-ward-9-5-3/">看首战单指操作与完整出击录屏</a></p>
     <h2>9.5.3（68）内测版实测</h2>
     <p>璃翎在固定输入的完整回放中击破三张符卡。结算页列出雨铃印、新战员烬铃和两套衣装，点「下一航路」后已进入月影港。装备第十位角色曜光，再打开角色页，可以看到她的选中卡片和式神打法。</p>
     <div class="captures" aria-label="构建 68 的 iPhone 模拟器原生截图">
@@ -41,7 +42,12 @@
       <figure><a href="sol-68.webp"><img src="sol-68.webp" alt="曜光的角色选择卡片完整出现在列表右端" width="780" height="1695"></a><figcaption>出战角色 · 曜光</figcaption></figure>
     </div>
     <p>iPhone 与 iPad 模拟器各通过 8 项原生界面测试，十名角色乘七关的 70 组规则回放均已通关。三十套服装有 150 张经复核的原生视图，音频恢复测试通过。</p>
-    <p>构建 68 的英文营地标题在两端会被按钮遮住。9.5.4（69）正在修正布局并复验。此时 Apple 的商店草稿仍为 9.5.0（65），公开送审需单独确认。</p>
+    <h2>9.5.4（69）营地标题修复</h2>
+    <p>构建 68 的两个按钮盖住了英文标题的首尾。修正后，iPhone 和 iPad 的中英文标题都完整可见，设置与结局回看均可正常打开。</p>
+    <div class="captures camp" aria-label="构建 69 的英文营地原生截图">
+      <figure><a href="camp-iphone-69.webp"><img src="camp-iphone-69.webp" alt="iPhone 英文营地界面，NIGHT WARD 标题完整显示在两个按钮之间" width="780" height="1695"></a><figcaption>iPhone · 英文营地</figcaption></figure>
+      <figure><a href="camp-ipad-69.webp"><img src="camp-ipad-69.webp" alt="iPad 英文营地界面，NIGHT WARD 标题完整显示在两个按钮之间" width="900" height="1200"></a><figcaption>iPad · 英文营地</figcaption></figure>
+    </div>
 
     <h2>目前完成到哪里</h2>
     <table>
@@ -52,7 +58,7 @@
         <tr><td>3　完整战役</td><td>9.2.0（61）交付十位角色、七条航路和结局。</td></tr>
         <tr><td>4　换装与试炼</td><td>9.3.0（62）交付三十套裙装、两项永久单人试炼和本机成绩。</td></tr>
         <tr><td>5　操作与声音</td><td>9.4.0（63）交付双语设置、引导和 iPad 适配。9.5.1（66）修复音频恢复，9.5.2（67）修复危险提示与式神移阵。真机扬声器、GPU 与持续发热仍待实测。</td></tr>
-        <tr><td>6　上架准备</td><td>9.5.3（68）已发内部 TestFlight。正在为标题修复版复核画面、更新商店素材，并准备同源的标准发行包。</td></tr>
+        <tr><td>6　上架准备</td><td>9.5.4（69）已在原内测组。中英文营地已通过双端触控复核，同源的标准发行包与商店草稿正在准备。</td></tr>
         <tr><td>7　公开发行</td><td>等待新版候选、发行资料和单独的送审授权。</td></tr>
       </tbody>
     </table>
